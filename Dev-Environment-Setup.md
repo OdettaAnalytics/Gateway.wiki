@@ -7,17 +7,17 @@ Currently we are using python 2.7 for our project. Install it if you haven't alr
 
 Then, download [ez_setup.py](https://bootstrap.pypa.io/ez_setup.py) and run it:
 
-`sudo python ez_setup.py`
+    `sudo python ez_setup.py`
 
 This will install easy_install onto your computer. Use it to get virtualenv:
 
-`sudo easy_install virtualenv`
+    `sudo easy_install virtualenv`
 
 Finally, we are ready to do something interesting: create a sandbox for all the dependencies for this project.
 
-  `virtualenv odetta  # this will create a virtualenv directory right where you are called "odetta"`
-  `cd odetta`
-  `source bin/activate  # you will learn to do this by habit every time you need to run your code`
+    `virtualenv odetta  # this will create a virtualenv directory right where you are called "odetta"`
+    `cd odetta`
+    `source bin/activate  # you will learn to do this by habit every time you need to run your code`
 
 Now you have a virtual environment, which means no matter what versions of python or its dependencies get installed onto your computer, you can always "source bin/activate" your virtualenv and the correct version of all software will still be there.
 
