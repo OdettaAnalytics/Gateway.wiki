@@ -29,7 +29,7 @@ Assuming all of those ran correctly, your python is now set up.
 
 # Step 2: Postgres Database Setup
 
-We are using the latest version of postgres. On MaxOs, the easiest thing to do is to download [Postgres.App](http://postgresapp.com), install it, and **run it whenever you are working with Django**. Otherwise you won't be able to connect to your local database. 
+We are using the latest version of postgres. On Mac OsX, the easiest thing to do is to download [Postgres.App](http://postgresapp.com), install it, and **run it whenever you are working with Django**. Otherwise you won't be able to connect to your local database. 
 
 In order to use a few features, let's add the command line tools to our path:
 
