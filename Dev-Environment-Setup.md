@@ -5,7 +5,7 @@ For the Django project, there are a number of setup steps to take before we can 
 
 Currently we are using python 2.7 for our project. Install it if you haven't already.
 
-Then, download [https://bootstrap.pypa.io/ez_setup.py ez_setup.py] and run it:
+Then, download [ez_setup.py](https://bootstrap.pypa.io/ez_setup.py) and run it:
 
 `sudo python ez_setup.py`
 
@@ -29,49 +29,49 @@ Assuming all of those ran correctly, your python is now set up.
 
 # Step 2: Postgres Database Setup
 
-We are using the latest version of postgres. On MaxOs, the easiest thing to do is to download [http://postgresapp.com Postgres.App], install it, and '''run it whenever you are working with Django'''. Otherwise you won't be able to connect to your local database. 
+We are using the latest version of postgres. On MaxOs, the easiest thing to do is to download [Postgres.App](http://postgresapp.com), install it, and '''run it whenever you are working with Django'''. Otherwise you won't be able to connect to your local database. 
 
 In order to use a few features, let's add the command line tools to our path:
 
-  # Add this to your ~/.bash_rc or ~/.profile, whichever one you use
-  export PATH=$PATH:/Applications/Postgres.app/Contents/Versions/9.4/bin
+  `# Add this to your ~/.bash_rc or ~/.profile, whichever one you use
+  export PATH=$PATH:/Applications/Postgres.app/Contents/Versions/9.4/bin`
 
 We will need to create the database before we can use it. Open up a psql session, and then
 
-  CREATE DATABASE odetta;
+  `CREATE DATABASE odetta;
   
   # connect to it if successful 
   \connect odetta
   
   CREATE ROLE odetta_admin;
   ALTER ROLE odetta_admin PASSWORD 'createapasswordhere';
-  GRANT ALL ON ALL TABLES IN SCHEMA public TO odetta_admin;
+  GRANT ALL ON ALL TABLES IN SCHEMA public TO odetta_admin;`
 
-====Step 3: Source code====
+# Step 3: Source code
 
-We are using the fork method in github to do local development. Navigate to github.com and (assuming you are a contributor to [https://github.com/OdettaAnalytics OdettaAnalytics]) you should be able to fork the Gateway Repo into your own personal account. Then grab the source code:
+We are using the fork method in github to do local development. Navigate to github.com and (assuming you are a contributor to [OdettaAnalytics](https://github.com/OdettaAnalytics) you should be able to fork the Gateway Repo into your own personal account. Then grab the source code:
 
-  cd <path to your new virtualenv>/odetta
-  git clone https://github.com/<your github account>/Gateway
+  `cd <path to your new virtualenv>/odetta
+  git clone https://github.com/<your github account>/Gateway`
 
 Now you have all of the source code. For everyday dev work, you will update the '''forked''' repository with your changes,
 
-   git add <all the files you want to check in>
+   `git add <all the files you want to check in>
    git commit -m "message stating what you've done"
-   git push origin
+   git push origin`
 
 Whenever enough progress has been made, and you are ready to publish the code to OdettaAnalytics, navigate to your forked repo on github.com and submit a '''pull request'''. The admin will test your code to make sure it is ready to merge into the master repo. 
 
-====Step 4: Configuring Django====
+# Step 4: Configuring Django
 
 If all goes well, our Django project should work "out of the box." But there are settings that need to be enabled:
 
-  # create a local_settings.py file, which will override many defaults
-  cp odetta/settings_local_template.py odetta/settings_local.py
+  `# create a local_settings.py file, which will override many defaults
+  cp odetta/settings_local_template.py odetta/settings_local.py`
 
 Now edit the file to have everything mostly uncommented, and enter the password for your odetta admin user: 
 
-  DATABASES = {
+  `DATABASES = {
       'default': {
           'ENGINE': 'django.db.backends.postgresql_psycopg2', 
           'NAME': 'odetta',                     
@@ -104,7 +104,7 @@ Now edit the file to have everything mostly uncommented, and enter the password 
   # put raw data into local /raw_data/ directory
   RAW_DATA_DIR = '/raw_data/'
   
-  ...and so on
+  ...and so on`
 
 The defaults are made for the NERSC production environment, so we have to overwrite quite a few things here.
 
@@ -112,19 +112,19 @@ One last thing, the psql database you just created has no tables! Let's create t
 
 Even though we write ORM code in django to "change" the database, in reality, the django code and the psql database are two separate entities. So don't forget to create your migration files (./manage.py makemigrations) and apply them (./manage.py migrate) soon after you make the change. 
 
-  cd odetta
+  `cd odetta
   # the following will make migration files if there are any updates to the models.py file
   ./manage.py makemigrations odetta
   # the following will apply the migrations to the database
-  ./manage.py migrate odetta
+  ./manage.py migrate odetta`
 
 Now that this is complete, you are ready to run the Django server:
 
-  PORT=3344  # I recommend using a random port because the usual 8000 is overused.
-  ./manage.py runserver $PORT --noreload
+  `PORT=3344  # I recommend using a random port because the usual 8000 is overused.
+  ./manage.py runserver $PORT --noreload`
 
 That's it! Just navigate your browser to http://localhost:3344 and see our code in action.
 
-====Step 5: Adding data====
+# Step 5: Adding data
 
 Of course, we have no data yet. So let's add some eh? This part is not so easy; so I will update the wiki when it does become clear.
